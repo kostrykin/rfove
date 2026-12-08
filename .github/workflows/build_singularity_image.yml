@@ -2,7 +2,7 @@ name: Build Singularity image and push to GHCR
 
 on:
   workflow_run:
-    workflows: [Build docker image and push to Docker Hub]
+    workflows: [Build Docker image and push to Docker Hub]
     types: [completed]
   workflow_dispatch:
     inputs:
