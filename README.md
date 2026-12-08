@@ -38,11 +38,6 @@ Successful Docker image builds also publish a SIF image to
 Docker Hub image, run the **Build Singularity image and push to GHCR** workflow
 manually and supply its Docker image tag.
 
-GHCR packages are private when first created. After the first successful push,
-make the `rfove-singularity` package public in its package settings. The workflow
-uses `GITHUB_TOKEN` with package write access; an existing package must grant
-this repository's Actions workflows access.
-
 Pull and run a published image with Singularity or Apptainer:
 
 ```bash
