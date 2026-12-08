@@ -29,3 +29,22 @@ docker run --rm -ti \
   /rfove 250 0.1 0.2 201 /io/input.png /io/seg.tiff
 ```
 In this example, the image `/tmp/io/input.png` is segmented and the results are written to `/tmp/io/seg.tiff`.
+
+## Singularity / Apptainer
+
+Successful Docker image builds also publish a SIF image to
+`ghcr.io/kostrykin/rfove-singularity` with the same tag. To convert an existing
+Docker Hub image, run the **Build Singularity image and push to GHCR** workflow
+manually and supply its Docker image tag.
+
+GHCR packages are private when first created. After the first successful push,
+make the `rfove-singularity` package public in its package settings. The workflow
+uses `GITHUB_TOKEN` with package write access; an existing package must grant
+this repository's Actions workflows access.
+
+Pull and run a published image with Singularity or Apptainer:
+
+```bash
+apptainer pull rfove.sif oras://ghcr.io/kostrykin/rfove-singularity:2023.11.12
+apptainer exec --bind /tmp/io:/io rfove.sif /rfove 250 0.1 0.2 201 /io/input.png /io/seg.tiff
+```
