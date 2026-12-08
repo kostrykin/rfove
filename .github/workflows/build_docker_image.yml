@@ -1,4 +1,4 @@
-name: Build docker image and push to Docker Hub
+name: Build Docker image and push to Docker Hub
 
 on:
   push:
